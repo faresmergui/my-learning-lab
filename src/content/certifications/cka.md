@@ -33,7 +33,7 @@ domains:
   - name: Se préparer à l'examen
     fiches: [kubernetes/11-passer-l-examen-cka]
 training:
-  start: "2026-11-09"
+  start: "2027-02-08"
   rhythm: "4 sessions de 30 min en semaine et 1 h le week-end, environ 3 h par semaine, sans créneau fixe"
   weeks:
     - theme: "Mise en place : alias `k`, autocomplétion, vim. Udemy : architecture du cluster"
@@ -44,7 +44,6 @@ training:
       fiches: [kubernetes/03-deployments-et-rolling-updates, kubernetes/04-services]
     - theme: "Scheduling : labels, taints et tolérations, affinités, ressources, DaemonSets, pods statiques"
       lab: "Un pod statique sur `w1`"
-      milestone: "Acheter l'examen si la promo Black Friday est là"
       fiches: [kubernetes/07-taints-et-affinites, kubernetes/07-requests-limits-qos, kubernetes/07-repartir-et-prioriser, kubernetes/03-statefulset-daemonset-job]
     - theme: "Cycle de vie des applications : rolling updates, ConfigMaps, Secrets, multi-conteneurs, autoscaling, monitoring"
       lab: "Rolling update puis rollback"
@@ -55,7 +54,7 @@ training:
     - theme: "Sécurité 1 : certificats TLS, kubeconfig, RBAC, `kubectl auth can-i`"
       lab: "Un utilisateur limité à un namespace"
       fiches: [kubernetes/08-rbac]
-    - theme: "Fêtes : semaine légère, flashcards et deux scénarios Killercoda"
+    - theme: "Semaine légère (dossier d'augmentation du 22 mars, puis Pâques) : flashcards et deux scénarios Killercoda"
       lab: "Repos"
     - theme: "Sécurité 2 : ServiceAccounts, securityContext, NetworkPolicies"
       lab: "Isoler un namespace avec une NetworkPolicy"
@@ -86,7 +85,7 @@ training:
       lab: "Selon les points faibles"
     - theme: "Examens blancs Udemy au chrono"
       lab: "Un examen blanc complet"
-      milestone: "Réserver la date d'examen"
+      milestone: "Fixer la date d'examen (semaine du 14 juin)"
       fiches: [kubernetes/11-passer-l-examen-cka]
     - theme: "killer.sh, session 2, puis seulement des révisions légères"
       lab: "Repos"
@@ -128,7 +127,7 @@ training:
     - "Semaine 13 : le cluster est remonté sans tutoriel en moins de 45 min."
     - "killer.sh, session 1 : un score moyen n'est pas grave. Ce qui compte, c'est le nombre de tâches non terminées faute de temps."
     - "Examens blancs Udemy : au moins 80 % avant de réserver (repère, pas un seuil officiel)."
-    - "Plus de deux semaines de retard au 1er février : l'examen passe à mi-avril."
+    - "Plus de deux semaines de retard au 1er mai : l'examen glisse à fin juin, jamais au-delà de mi-juillet."
 ---
 
 ## Ce que l'examen vérifie vraiment
