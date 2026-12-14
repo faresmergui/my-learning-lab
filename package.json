@@ -11,8 +11,8 @@
     "check:links": "node tools/check-links.mjs"
   },
   "dependencies": {
-    "astro": "7.4.13",
-    "marked": "18.3.0"
+    "astro": "7.4.14",
+    "marked": "18.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
