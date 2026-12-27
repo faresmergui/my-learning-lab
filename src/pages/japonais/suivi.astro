@@ -1,0 +1,122 @@
+---
+// Japanese progress page: where Fares stands, what is next, what is missing.
+// Data lives in src/data/japonais-suivi.ts, kept up to date by Mimir.
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import { updated, goal, routine, skills, phrases, gaps, sessions, recordings } from '../../data/japonais-suivi';
+
+const fr = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const known = phrases.filter((p) => p.done).length;
+const open = gaps.filter((g) => !g.resolved);
+const closed = gaps.filter((g) => g.resolved);
+const themes = [...new Set(phrases.map((p) => p.theme))];
+const levelLabel = ['pas commencé', 'premiers pas', 'en route', 'à l’aise sur le simple', 'confortable', 'à l’aise'];
+---
+<Base title="Japonais · mon suivi" description="Où j'en suis en japonais : compétences, phrases maîtrisées, points à travailler." universe="perso" nav="perso">
+  <div class="crumbs rise"><a href={url('/perso/')}>perso</a> / <a href={url('/japonais/')}>japonais</a> / suivi</div>
+  <h1 class="rise" style="--i:1">Japonais : où j’en suis</h1>
+  <p class="lead rise" style="--i:2">{goal}</p>
+  <p class="muted rise jp-updated" style="--i:2">Mis à jour par Mimir le {fr(updated)}.</p>
+
+  <div class="section grid stats jp-stats">
+    <div class="card stat rise" style="--i:3"><div class="v">{known} / {phrases.length}</div><div class="l">phrases que je sais dire</div></div>
+    <div class="card stat rise" style="--i:4"><div class="v">{open.length}</div><div class="l">points à travailler</div><div class="d">{closed.length} réglés</div></div>
+    <div class="card stat rise" style="--i:5"><div class="v">{sessions.length}</div><div class="l">séances avec Mimir</div></div>
+    <div class="card stat rise" style="--i:6"><div class="v">{recordings.length}</div><div class="l">enregistrements mensuels</div></div>
+  </div>
+
+  <div class="section card rise" style="--i:7">
+    <div class="eyebrow" style="margin-bottom:14px">mes compétences · niveau sur 5</div>
+    <div class="jp-skills">
+      {skills.map((s) => (
+        <div class="jp-skill">
+          <div class="jp-skill-head"><b>{s.title}</b><span class="tag">{s.level} / 5 · {levelLabel[s.level]}</span></div>
+          <div class="bar"><i style={`--w:${s.level * 20}%`}></i></div>
+          <p class="muted">{s.now}</p>
+          <p class="jp-next">Prochain palier : {s.next}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="section grid split">
+    <div class="card rise" style="--i:8">
+      <div class="eyebrow" style="margin-bottom:14px">je sais dire</div>
+      {themes.map((t) => (
+        <div class="jp-theme">
+          <h3>{t}</h3>
+          <ul class="jp-phrases">
+            {phrases.filter((p) => p.theme === t).map((p) => (
+              <li class={p.done ? 'done' : ''}>
+                <span class="jp-check">{p.done ? '✓' : '○'}</span>
+                <span><span class="jp" lang="ja">{p.jp}</span><small>{p.fr}</small></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card rise" style="--i:9">
+        <div class="eyebrow" style="margin-bottom:14px">ce qu’il me manque</div>
+        <ul class="jp-gaps">
+          {open.map((g) => <li><span>{g.text}</span><small>depuis le {fr(g.since)}</small></li>)}
+        </ul>
+        {closed.length > 0 && (
+          <details class="jp-closed"><summary>{closed.length} point{closed.length > 1 ? 's' : ''} réglé{closed.length > 1 ? 's' : ''}</summary>
+            <ul class="jp-gaps">{closed.map((g) => <li class="done"><span>{g.text}</span><small>réglé le {fr(g.resolved!)}</small></li>)}</ul>
+          </details>
+        )}
+      </div>
+      <div class="card rise" style="--i:10">
+        <div class="eyebrow" style="margin-bottom:14px">ma routine</div>
+        <h3 class="jp-h">Chaque jour</h3><ul class="jp-list">{routine.daily.map((r) => <li>{r}</li>)}</ul>
+        <h3 class="jp-h">Chaque semaine</h3><ul class="jp-list">{routine.weekly.map((r) => <li>{r}</li>)}</ul>
+        <h3 class="jp-h">Chaque mois</h3><ul class="jp-list">{routine.monthly.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section grid split">
+    <div class="card rise" style="--i:11">
+      <div class="eyebrow" style="margin-bottom:14px">journal des séances</div>
+      <ul class="jp-log">
+        {sessions.map((s) => <li><span class="tag">{s.kind}</span><div><b>{fr(s.date)}</b><p class="muted">{s.summary}</p></div></li>)}
+      </ul>
+    </div>
+    <div class="card rise" style="--i:12">
+      <div class="eyebrow" style="margin-bottom:14px">enregistrements mensuels</div>
+      {recordings.length === 0
+        ? <p class="muted">Le premier arrive bientôt : 1 minute pour me présenter, à réenregistrer chaque mois pour entendre la différence.</p>
+        : <ul class="jp-log">{recordings.map((r) => <li><span class="tag">{r.month}</span><div><b>{r.topic}</b><p class="muted">{r.note}</p></div></li>)}</ul>}
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+  .jp-updated { font-size: 13px; margin-top: 6px; }
+  .jp-stats { grid-template-columns: repeat(4, 1fr); }
+  .jp-skills { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .jp-skill-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .jp-skill p { font-size: 13px; margin-top: 8px; }
+  .jp-next { color: var(--text); }
+  .jp-theme + .jp-theme { margin-top: 16px; }
+  .jp-theme h3, .jp-h { font: 500 12px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 8px; }
+  .jp-h:not(:first-of-type) { margin-top: 14px; }
+  .jp-phrases, .jp-gaps, .jp-list, .jp-log { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .jp-phrases li { display: flex; gap: 10px; align-items: baseline; }
+  .jp-phrases li:not(.done) { opacity: .6; }
+  .jp-check { font: 700 14px var(--font-mono); color: var(--ok); width: 1em; }
+  .jp-phrases li:not(.done) .jp-check { color: var(--muted); }
+  .jp { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 17px; display: block; }
+  .jp-phrases small, .jp-gaps small { color: var(--muted); font-size: 12px; display: block; }
+  .jp-gaps li { border-left: 3px solid var(--warn); padding-left: 10px; }
+  .jp-gaps li.done { border-color: var(--ok); opacity: .7; }
+  .jp-closed { margin-top: 14px; }
+  .jp-closed summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .jp-list li::before { content: '· '; color: var(--accent); }
+  .jp-log li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; }
+  .jp-log .tag { justify-self: start; }
+  .jp-log p { font-size: 13px; margin-top: 2px; }
+  @media (max-width: 760px) { .jp-stats { grid-template-columns: repeat(2, 1fr); } }
+</style>

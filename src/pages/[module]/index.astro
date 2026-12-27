@@ -42,6 +42,7 @@ const hasSynthese = (await getSyntheses()).some((s) => s.id === mod.id);
           {cards > 0 && <a class="btn" href={url(`/reviser/?module=${mod.id}`)}>Réviser ce module</a>}
           {questions > 0 && <a class="btn" href={url(`/quiz/?module=${mod.id}`)}>Quiz du module</a>}
           {hasSynthese && <a class="btn" href={url(`/${mod.id}/synthese/`)}>Synthèse</a>}
+          {mod.id === 'japonais' && <a class="btn" href={url('/japonais/suivi/')}>Mon suivi</a>}
         </div>
       </div>
       {stages.length > 0 && (
